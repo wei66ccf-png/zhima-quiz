@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="马克思主义基本原理复习题库：章节练习、模拟考试、错题复习与主观题自评。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d506d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E知%3C/text%3E%3C/svg%3E">
+  <title>知马 · 马克思主义基本原理刷题</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.7v-6.7H9.2V21H3.5a.5.5 0 0 1-.5-.5z"/><path d="M8 3.5V1.8h3v.2"/></symbol>
+    <symbol id="i-practice" viewBox="0 0 24 24"><path d="M5 2.8h11l3 3V21H5z"/><path d="M15.5 2.8v3.7h3.4M8.5 11h7M8.5 15h7M8.5 7.5h3"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 2.8h12V22l-6-4-6 4z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 5.5v5h5M4.5 10.4A8 8 0 1 1 4 15"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-exam" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19.5 6.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5c3.5-.8 6.5-.2 9 1.8v15c-2.5-2-5.5-2.6-9-1.8zM21 4.5c-3.5-.8-6.5-.2-9 1.8v15c2.5-2 5.5-2.6 9-1.8z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 18v3h16v-3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 18v3h16v-3"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5M19.5 11A8 8 0 1 0 20 16"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <button class="brand" data-route="home" aria-label="返回首页">
+        <span class="brand-mark"><svg><use href="#i-book"></use></svg></span>
+        <span><strong>知马</strong><small>原理研习社</small></span>
+      </button>
+      <nav class="side-nav">
+        <button class="nav-item active" data-route="home"><svg><use href="#i-home"></use></svg><span>学习首页</span></button>
+        <button class="nav-item" data-route="practice"><svg><use href="#i-practice"></use></svg><span>自由练习</span></button>
+        <button class="nav-item" data-route="exam"><svg><use href="#i-exam"></use></svg><span>模拟考试</span></button>
+        <button class="nav-item" data-route="review"><svg><use href="#i-bookmark"></use></svg><span>错题与收藏</span><b id="review-nav-count" class="nav-badge" hidden></b></button>
+        <button class="nav-item" data-route="history"><svg><use href="#i-history"></use></svg><span>学习记录</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-quote">
+        <span class="quote-line"></span>
+        <p>理论的价值，<br>在于照亮实践。</p>
+        <small>每日一点，久久为功</small>
+      </div>
+      <div class="local-status"><span></span>记录仅保存于此设备</div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="mobile-brand" data-route="home"><span class="brand-mark"><svg><use href="#i-book"></use></svg></span><strong>知马</strong></button>
+        <div id="page-context" class="page-context">学习首页</div>
+        <div class="topbar-actions">
+          <span class="save-indicator"><span></span>已自动保存</span>
+          <button class="icon-button help-button" data-action="show-help" aria-label="使用说明"><svg><use href="#i-info"></use></svg></button>
+        </div>
+      </header>
+      <main id="app" class="main-content" tabindex="-1">
+        <div class="loading-state"><span class="loading-mark"></span><p>正在翻开题库…</p></div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <button class="active" data-route="home"><svg><use href="#i-home"></use></svg><span>首页</span></button>
+    <button data-route="practice"><svg><use href="#i-practice"></use></svg><span>练习</span></button>
+    <button data-route="exam" class="mobile-exam"><span class="exam-circle"><svg><use href="#i-exam"></use></svg></span><span>模考</span></button>
+    <button data-route="review"><svg><use href="#i-bookmark"></use></svg><span>复习</span></button>
+    <button data-route="history"><svg><use href="#i-history"></use></svg><span>记录</span></button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <input id="backup-input" type="file" accept="application/json" hidden>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

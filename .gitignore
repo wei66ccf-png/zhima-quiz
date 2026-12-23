@@ -1,0 +1,6 @@
+.workbuddy/
+scripts/
+data/questions.json
+data/subjective_answers.json
+*.docx
+.DS_Store
