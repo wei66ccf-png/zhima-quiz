@@ -645,3 +645,28 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 359px) {
   .stat-card .stat-icon { display: none; }
 }
+
+.exam-heading { align-items: center; flex-wrap: wrap; gap: 12px; }
+.export-exam { min-height: 56px; padding-inline: 26px; font-size: 17px; background: #a34a36; }
+.export-exam:hover { background: #853c2c; }
+.export-exam svg { width: 23px; height: 23px; }
+#export-result { margin: 0 0 20px; padding: 18px; }
+#export-result > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#export-result .secondary-button, #export-result .primary-button { padding-inline: 13px; text-decoration: none; }
+@media (max-width: 640px) {
+  .export-exam { width: 100%; padding-inline: 8px; font-size: 16px; }
+  #export-result > div > * { flex: 1 0 42%; white-space: nowrap; }
+}
+#print-paper { display: none; }
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body:has(#print-paper) { padding: 0; background: white; }
+  body:has(#print-paper) > :not(#print-paper) { display: none !important; }
+  #print-paper { display: block; color: black; font: 11pt/1.5 sans-serif; }
+  #print-paper h1 { font-size: 18pt; }
+  #print-paper h2 { margin: 0 0 3mm; font-size: 14pt; }
+  #print-paper section { break-inside: avoid; margin-top: 4mm; }
+  #print-paper section p { margin: 0 0 0 6mm; }
+  #print-paper section div { height: 9mm; border-bottom: .5pt solid #aaa; }
+  #print-paper .essay { break-before: page; }
+}

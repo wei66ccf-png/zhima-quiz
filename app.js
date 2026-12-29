@@ -306,10 +306,10 @@
   // Render one page at a time using the device's Chinese fonts.
   function examPages(questions) {
     const canvas = document.createElement("canvas");
-    canvas.width = 1785;
-    canvas.height = 2526;
+    canvas.width = 1190;
+    canvas.height = 1684;
     const ctx = canvas.getContext("2d");
-    ctx.scale(3, 3);
+    ctx.scale(2, 2);
     ctx.textBaseline = "top";
     const pages = [];
     const exam = BANK.meta.exam;
@@ -344,7 +344,10 @@
     function finishPage() {
       const data = canvas.toDataURL("image/jpeg", 0.94);
       if (!data.startsWith("data:image/jpeg")) throw new Error("JPEG unavailable");
-      pages.push(Uint8Array.from(atob(data.split(",")[1]), c => c.charCodeAt(0)));
+      const binary = atob(data.split(",")[1]);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      pages.push(bytes);
     }
     function newPage() {
       if (y !== undefined) finishPage();
@@ -399,6 +402,7 @@
       }
     });
     finishPage();
+    canvas.width = 0;
     return pages;
   }
 
@@ -430,7 +434,7 @@
       object(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Paper ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`);
       const draw = "q 595 0 0 842 0 0 cm /Paper Do Q";
       object(`<< /Length ${draw.length} >>`, draw);
-      object(`<< /Type /XObject /Subtype /Image /Width 1785 /Height 2526 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>`, bytes);
+      object(`<< /Type /XObject /Subtype /Image /Width 1190 /Height 1684 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>`, bytes);
     });
     const xref = position;
     write(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
@@ -439,21 +443,85 @@
     return new Blob(parts, { type: "application/pdf" });
   }
 
+  const examFilename = "马克思主义基本原理模拟试卷.pdf";
+  let paper = null;
+
+  function clearPaper() {
+    if (paper?.url) URL.revokeObjectURL(paper.url);
+    paper = null;
+  }
+
   function exportExam() {
+    const panel = document.getElementById("export-result");
     const active = getActiveSession();
+    clearPaper();
     const questions = active?.mode === "exam" ? active.questionIds.map(id => QUESTION_MAP.get(id)) : drawExam();
+    paper = { questions };
     try {
-      const url = URL.createObjectURL(examPdf(examPages(questions)));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "马克思主义基本原理模拟试卷.pdf";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      paper.blob = examPdf(examPages(questions));
+      paper.url = URL.createObjectURL(paper.blob);
     } catch (error) {
-      console.error(error);
-      showToast("生成 PDF 失败，请在系统浏览器中重试");
+      console.error("PDF generation", error);
+    }
+    panel.hidden = false;
+    panel.innerHTML = `
+      <strong role="status">${paper.url ? "试卷已生成。未看到下载？可用下方方式保存。" : "无法直接下载，请点击打印并选择“另存为 PDF”。"}</strong>
+      <div>
+        ${paper.url ? `<a class="secondary-button" href="${paper.url}" download="${examFilename}">重新下载</a>
+          <a class="secondary-button" href="${paper.url}" target="_blank" rel="noopener">打开 PDF</a>` : ""}
+        ${paper.blob && typeof window.showSaveFilePicker === "function" ? '<button class="primary-button" data-action="save-paper">另存为…</button>' : ""}
+        <button class="secondary-button" data-action="print-paper">打印为 PDF</button>
+      </div>`;
+    try {
+      panel.querySelector("a[download]")?.click();
+    } catch (error) {
+      console.error("PDF download", error);
+      panel.querySelector("strong").textContent = "下载受阻，请打开 PDF 保存或选择打印为 PDF。";
+    }
+  }
+
+  async function savePaper() {
+    if (!paper?.blob) return;
+    const blob = paper.blob;
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: examFilename,
+        types: [{ description: "PDF", accept: { "application/pdf": [".pdf"] } }],
+      });
+      const stream = await handle.createWritable();
+      await stream.write(blob);
+      await stream.close();
+      showToast("试卷已保存");
+    } catch (error) {
+      if (error.name !== "AbortError") showToast("未能写入文件，请选择打印为 PDF");
+    }
+  }
+
+  // Keep printing independent of canvas, Blob URLs and automatic downloads.
+  function printPaper() {
+    if (!paper) return;
+    const exam = BANK.meta.exam;
+    const sheet = document.createElement("article");
+    sheet.id = "print-paper";
+    sheet.innerHTML = `<h1>马克思主义基本原理模拟试卷</h1>
+      <p>考试时间 ${exam.durationMinutes} 分钟　满分 100 分　姓名 __________　学号 __________</p>
+      ${paper.questions.map((q, i, list) => {
+        const first = list[i - 1]?.type !== q.type;
+        return `<section class="${q.type}">
+          ${first ? `<h2>${TYPE[q.type].label}　每题 ${exam[q.type + "Score"]} 分${q.type === "multiple" ? "（少选或多选均不得分）" : ""}</h2>` : ""}
+          <strong>${i + 1}. ${escapeHTML(q.stem)}</strong>
+          ${isSubjective(q) ? "<div></div>".repeat(q.type === "essay" ? 24 : 7)
+            : q.options.map(o => `<p>${escapeHTML(o.label)}. ${escapeHTML(o.text)}</p>`).join("")}
+        </section>`;
+      }).join("")}`;
+    document.body.append(sheet);
+    const previous = document.title;
+    document.title = examFilename.slice(0, -4);
+    try {
+      window.print();
+    } finally {
+      sheet.remove();
+      document.title = previous;
     }
   }
 
@@ -529,6 +597,7 @@
   }
 
   function render() {
+    clearPaper();
     updateNavigation();
     pageContext.textContent = ROUTE_NAMES[ui.route] || "知马研习";
     document.title = `${ROUTE_NAMES[ui.route] || "刷题"} · 知马`;
@@ -713,10 +782,13 @@
     const exam = BANK.meta.exam;
     const active = getActiveSession();
     return `
-      <div class="page-heading" style="align-items:center;flex-wrap:wrap;gap:8px">
+      <div class="page-heading exam-heading">
         <h1>模拟考试</h1>
-        <button class="secondary-button" data-action="export-exam">${icon("download")} ${active?.mode === "exam" ? "导出本卷 PDF" : "导出试卷 PDF"}</button>
+        <button class="primary-button export-exam" data-action="export-exam">
+          ${icon("download")} ${active?.mode === "exam" ? "点击导出当前试卷 PDF" : "点击直接导出试卷 PDF"}
+        </button>
       </div>
+      <div class="paper-card" id="export-result" hidden></div>
       ${active?.mode === "exam" ? `<div class="continue-card paper-card" style="margin:0 0 18px">
         <div class="continue-icon">${icon("exam")}</div><div class="continue-copy"><strong>你有一场未交卷的模拟考试</strong><span>倒计时仍在继续，答案已自动保存</span></div>
         <button class="primary-button accent" data-action="continue-session">返回考场 ${icon("arrow")}</button></div>` : ""}
@@ -1228,6 +1300,8 @@
         ui.route = "quiz";
         render();
         break;
+      case "save-paper": savePaper(); break;
+      case "print-paper": printPaper(); break;
       case "export-exam": exportExam(); break;
       case "confirm-start-exam":
         if (getActiveSession()?.mode === "exam") {
