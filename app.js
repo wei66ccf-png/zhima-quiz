@@ -291,7 +291,7 @@
 
   }
 
-  function startExam() {
+  function drawExam() {
     const exam = BANK.meta.exam;
     const pick = (type, count) => shuffle(QUESTIONS.filter(question => !question.supplemental && question.type === type)).slice(0, count);
     const groups = [
@@ -300,7 +300,165 @@
       pick("short", exam.shortCount),
       pick("essay", exam.essayCount),
     ];
-    const session = createSession("exam", groups.flat().map(question => question.id), { title: "全真模拟考试" });
+    return groups.flat();
+  }
+
+  // Render one page at a time using the device's Chinese fonts.
+  function examPages(questions) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1785;
+    canvas.height = 2526;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(3, 3);
+    ctx.textBaseline = "top";
+    const pages = [];
+    const exam = BANK.meta.exam;
+    const ink = "#1e2939";
+    const accent = "#894431";
+    const font = (size, weight = 400) => {
+      ctx.font = `${weight} ${size}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+    };
+    function text(str, x, y, size = 11, weight = 400, color = ink) {
+      font(size, weight);
+      ctx.fillStyle = color;
+      ctx.fillText(str, x, y);
+    }
+    function line(y, color = "#a9b0b8") {
+      ctx.fillStyle = color;
+      ctx.fillRect(44, y, 507, 0.55);
+    }
+    function wrap(str, width, weight) {
+      font(11, weight);
+      const rows = [];
+      let row = "";
+      for (const char of str.replace(/\s+/g, " ").trim()) {
+        if (ctx.measureText(row + char).width > width && !"，。、；：！？）》”".includes(char)) {
+          rows.push(row);
+          row = "";
+        }
+        row += char;
+      }
+      return [...rows, row];
+    }
+    let y;
+    function finishPage() {
+      const data = canvas.toDataURL("image/jpeg", 0.94);
+      if (!data.startsWith("data:image/jpeg")) throw new Error("JPEG unavailable");
+      pages.push(Uint8Array.from(atob(data.split(",")[1]), c => c.charCodeAt(0)));
+    }
+    function newPage() {
+      if (y !== undefined) finishPage();
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, 595, 842);
+      text("知马   /   马克思主义基本原理", 44, 29, 9, 600, accent);
+      text("模拟考试", 514, 29, 9);
+      line(47, ink);
+      line(795);
+      text("姓名  ________________      学号  __________________", 44, 805, 9);
+      text(`第 ${pages.length + 1} 页`, 520, 805, 9);
+      y = 62;
+      if (!pages.length) {
+        text("马克思主义基本原理模拟试卷", 44, y, 20, 600);
+        const score = questions.reduce((sum, q) => sum + exam[q.type + "Score"], 0);
+        text(`共 ${questions.length} 题      满分 ${score} 分      考试时间 ${exam.durationMinutes} 分钟`, 44, y + 34);
+        text("得分  __________", 464, y + 34);
+        y += 66;
+      }
+    }
+    const titles = { single: "一、单选题", multiple: "二、多选题", short: "三、简答题", essay: "四、分析论述题" };
+    newPage();
+    questions.forEach((q, index) => {
+      const first = questions[index - 1]?.type !== q.type;
+      const stem = wrap(q.stem, 464, 500);
+      const choices = isSubjective(q) ? [] : q.options.map(o => wrap(o.label + ".  " + o.text, 462, 400));
+      const height = (first ? 32 : 0) + stem.length * 17 + choices.flat().length * 16 + 17;
+      if ((isSubjective(q) && first) || y + height > 785 || (q.type === "short" && y + 224 > 785)) newPage();
+      if (first) {
+        text(titles[q.type], 44, y, 14, 600, accent);
+        const rule = q.type === "multiple" ? "    少选或多选均不得分" : q.type === "essay" ? "    约 600 字" : "";
+        text(`共 ${exam[q.type + "Count"]} 题，每题 ${exam[q.type + "Score"]} 分${rule}`, 170, y + 2, 10);
+        y += 32;
+      }
+      const top = y;
+      text((index + 1) + ".", 44, y, 11, 600);
+      for (const row of stem) {
+        text(row, 68, y, 11, 500);
+        y += 17;
+      }
+      if (isSubjective(q)) {
+        const end = q.type === "essay" ? 784 : top + 222;
+        for (let baseline = y + 22; baseline < end - 6; baseline += 24) line(baseline);
+        y = end + 2;
+      } else {
+        y += 4;
+        for (const row of choices.flat()) {
+          text(row, 76, y);
+          y += 16;
+        }
+        y += 13;
+      }
+    });
+    finishPage();
+    return pages;
+  }
+
+  // A4 PDF with a single JPEG image per page. Offsets are byte counts.
+  function examPdf(pages) {
+    const parts = [];
+    const offsets = [0];
+    let position = 0;
+    function write(data) {
+      parts.push(data);
+      position += data.length; // All PDF syntax below is ASCII.
+    }
+    function object(body, bytes) {
+      offsets.push(position);
+      write(`${offsets.length - 1} 0 obj\n${body}\n`);
+      if (bytes) {
+        write("stream\n");
+        write(bytes);
+        write("\nendstream\n");
+      }
+      write("endobj\n");
+    }
+    write("%PDF-1.4\n");
+    object("<< /Type /Catalog /Pages 2 0 R >>");
+    const kids = pages.map((_, i) => (3 + 3 * i) + " 0 R").join(" ");
+    object(`<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>`);
+    pages.forEach((bytes, i) => {
+      const id = 3 + i * 3;
+      object(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Paper ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`);
+      const draw = "q 595 0 0 842 0 0 cm /Paper Do Q";
+      object(`<< /Length ${draw.length} >>`, draw);
+      object(`<< /Type /XObject /Subtype /Image /Width 1785 /Height 2526 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>`, bytes);
+    });
+    const xref = position;
+    write(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+    for (const offset of offsets.slice(1)) write(String(offset).padStart(10, "0") + " 00000 n \n");
+    write(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    return new Blob(parts, { type: "application/pdf" });
+  }
+
+  function exportExam() {
+    const active = getActiveSession();
+    const questions = active?.mode === "exam" ? active.questionIds.map(id => QUESTION_MAP.get(id)) : drawExam();
+    try {
+      const url = URL.createObjectURL(examPdf(examPages(questions)));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "马克思主义基本原理模拟试卷.pdf";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (error) {
+      console.error(error);
+      showToast("生成 PDF 失败，请在系统浏览器中重试");
+    }
+  }
+
+  function startExam() {
+    const session = createSession("exam", drawExam().map(question => question.id), { title: "全真模拟考试" });
     ui.quizSessionId = null;
     ui.route = "quiz";
     closeModal();
@@ -555,8 +713,9 @@
     const exam = BANK.meta.exam;
     const active = getActiveSession();
     return `
-      <div class="page-heading">
-        <div><h1>模拟考试</h1></div>
+      <div class="page-heading" style="align-items:center;flex-wrap:wrap;gap:8px">
+        <h1>模拟考试</h1>
+        <button class="secondary-button" data-action="export-exam">${icon("download")} ${active?.mode === "exam" ? "导出本卷 PDF" : "导出试卷 PDF"}</button>
       </div>
       ${active?.mode === "exam" ? `<div class="continue-card paper-card" style="margin:0 0 18px">
         <div class="continue-icon">${icon("exam")}</div><div class="continue-copy"><strong>你有一场未交卷的模拟考试</strong><span>倒计时仍在继续，答案已自动保存</span></div>
@@ -1069,6 +1228,7 @@
         ui.route = "quiz";
         render();
         break;
+      case "export-exam": exportExam(); break;
       case "confirm-start-exam":
         if (getActiveSession()?.mode === "exam") {
           showModal({ title: "重新生成试卷？", body: "<p>当前未交卷的考试将被新试卷替代，原作答仍保留在历史数据中。</p>", confirmText: "重新开考", action: "start-exam", accent: true });
