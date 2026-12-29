@@ -74,6 +74,7 @@
   function defaultState() {
     return {
       version: 1,
+      showAnswers: false,
       favorites: [],
       attempts: [],
       sessions: [],
@@ -426,7 +427,7 @@
         </div>
         <div class="hero-art">
           <div class="orbit" style="--progress:${progress}">
-            <div class="orbit-content"><strong>${progress}<small>%</small></strong><span>题库学习进度</span></div>
+            <div class="orbit-content"><strong>${progress}<small>%</small></strong><span>学习进度</span></div>
           </div>
         </div>
       </section>
@@ -604,7 +605,8 @@
     const question = QUESTION_MAP.get(session.questionIds[session.currentIndex]);
     if (!question) return renderHome();
     const viewOnly = session.completed;
-    const revealed = viewOnly || !!session.revealed[question.id];
+    const canPreview = !viewOnly && session.mode === "practice" && isSubjective(question);
+    const revealed = viewOnly || !!session.revealed[question.id] || (canPreview && state.showAnswers);
     const answer = session.answers[question.id] ?? (["short", "essay"].includes(question.type) ? "" : []);
     const stats = sessionStats(session);
     const correct = ["single", "multiple"].includes(question.type) ? isCorrect(question, answer) : null;
@@ -628,6 +630,7 @@
             <span class="question-source">${question.supplemental ? "AI 补充题" : "原题号 " + question.originalNumber}</span>
             <button class="favorite-button ${isFavorite ? "active" : ""}" data-action="toggle-favorite" data-id="${question.id}" aria-label="${isFavorite ? "取消收藏" : "收藏题目"}">${icon("bookmark")}</button>
           </div>
+          ${canPreview ? `<button class="answer-switch" role="switch" aria-checked="${!!state.showAnswers}" data-action="toggle-answers">直接显示答案</button>` : ""}
           <h1 class="question-stem"><span class="question-index">${String(session.currentIndex + 1).padStart(2, "0")}.</span>${escapeHTML(question.stem)}</h1>
           ${question.type === "multiple" ? `<div class="multi-hint">${icon("info")} ${session.mode === "exam" ? "可选多项，交卷后判分" : "选满 " + question.answer.length + " 项后自动判分"}</div>` : ""}
           ${["single", "multiple"].includes(question.type)
@@ -875,7 +878,7 @@
     if (!question || !["short", "essay"].includes(question.type) || session.revealed[question.id]) return;
     const answer = session.answers[question.id] || "";
     session.revealed[question.id] = true;
-    if (answer.trim()) recordAttempt(session, question, answer, null);
+    if (answer.trim() && !session.recited?.[question.id]) recordAttempt(session, question, answer, null);
     saveState();
     render();
   }
@@ -1091,6 +1094,13 @@
         break;
       }
       case "submit-answer": submitObjective(); break;
+      case "toggle-answers":
+        if (session?.mode !== "practice" || session.completed) break;
+        state.showAnswers = !state.showAnswers;
+        saveState();
+        render();
+        app.querySelector(".answer-switch")?.focus({ preventScroll: true });
+        break;
       case "submit-subjective": submitSubjective(); break;
       case "previous-question": moveQuestion(-1); break;
       case "next-question": moveQuestion(1); break;
@@ -1115,7 +1125,10 @@
       }
       case "self-review":
         const id = element.dataset.id;
-        if (session?.mode === "practice" && !session.completed && !isAnswered(session, id)) {
+        if (session?.mode === "practice" && !session.completed && !session.revealed[id] && !session.recited?.[id] && session.answers[id]?.trim()) {
+          session.revealed[id] = true;
+          recordAttempt(session, QUESTION_MAP.get(id), session.answers[id], null);
+        } else if (session?.mode === "practice" && !session.completed && !isAnswered(session, id)) {
           session.recited ??= {};
           session.recited[id] = true;
           recordAttempt(session, QUESTION_MAP.get(id), "", null);
