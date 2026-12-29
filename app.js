@@ -2,7 +2,36 @@
   "use strict";
 
   const BANK = window.QUESTION_BANK;
-  const QUESTIONS = BANK?.questions || [];
+  const chapterById = {
+    "q-001": "第一章", "q-002": "第一章", "e-001": "第一章",
+    "q-003": "第二章", "e-002": "第二章", "e-003": "第二章", "e-004": "第二章",
+    "q-004": "第三章", "q-005": "第三章", "q-006": "第三章", "q-007": "第三章",
+    "q-008": "第四章", "q-009": "第四章", "q-010": "第四章",
+    "q-011": "第五章", "q-012": "第五章",
+  };
+  const supplements = [
+    {
+      id: "intro-01", stem: "马克思主义产生的社会历史条件和思想理论来源是什么？",
+      referenceAnswer: {
+        keyPoints: ["经济社会根源是资本主义的发展及其基本矛盾的激化。", "阶级基础是无产阶级作为独立的政治力量登上历史舞台。", "直接理论来源是德国古典哲学、英国古典政治经济学和英法两国的空想社会主义。"],
+        paragraphs: ["工业革命推动了生产社会化，生产资料却由资本家私人占有。经济危机和工人运动使这一矛盾日益显露。工人阶级的斗争需要科学理论指导，马克思、恩格斯在参与实践的同时批判地继承了前人的思想成果，创立了马克思主义。"],
+        keywords: ["资本主义基本矛盾", "工人运动", "三大理论来源"],
+      },
+    },
+    {
+      id: "intro-02", stem: "马克思主义有哪些鲜明特征？这些特征如何体现科学性与革命性的统一？",
+      referenceAnswer: {
+        keyPoints: ["科学性体现在揭示自然、社会和人类思维发展的一般规律。", "人民性体现在始终站在人民的立场上，致力于人的解放。", "实践性体现在从实践中来，又指导人们改造世界。", "发展性体现在随时代、实践和科学的发展不断丰富自身。"],
+        paragraphs: ["以研究资本主义为例，马克思通过揭示剩余价值的来源，说明了资本主义剥削的秘密，也为无产阶级改变自身处境提供了理论依据。科学认识为变革社会提供依据，变革社会的实践又检验和发展理论。"],
+        keywords: ["科学性", "人民性", "实践性", "发展性"],
+      },
+    },
+  ];
+  const QUESTIONS = (BANK?.questions || []).map(q => chapterById[q.id] ? { ...q, chapter: chapterById[q.id] } : q);
+  if (QUESTIONS.length) supplements.forEach(q => QUESTIONS.push({
+    ...q, type: "short", chapter: "导论", supplemental: true, order: QUESTIONS.length + 1,
+  }));
+  const isSubjective = q => ["short", "essay"].includes(q.type);
   const QUESTION_MAP = new Map(QUESTIONS.map(question => [question.id, question]));
   const STORAGE_KEY = "zhima-quiz-state-v1";
   const TYPE = {
@@ -15,7 +44,8 @@
     home: "学习首页", practice: "自由练习", exam: "模拟考试",
     review: "错题与收藏", history: "学习记录", quiz: "专注答题", result: "学习报告",
   };
-  const DEFAULT_SETUP = { type: "all", chapter: "all", scope: "all", order: "sequential", count: "20" };
+  const typeGroup = value => value === "subjective" ? ["short", "essay"] : [value];
+  const DEFAULT_SETUP = { types: [], chapter: "all", scope: "all", order: "sequential", count: "20" };
 
   let state = loadState();
   let ui = {
@@ -227,7 +257,18 @@
   function startConfiguredPractice() {
     let questions = filterSetupQuestions();
     if (ui.setup.order === "random") questions = shuffle(questions);
-    if (ui.setup.count !== "all") questions = questions.slice(0, Number(ui.setup.count));
+    if (ui.setup.count !== "all") {
+      const limit = Number(ui.setup.count);
+      // Reserve a place for each available type before filling the remaining slots.
+      const first = new Map();
+      for (const q of questions) if (!first.has(q.type)) first.set(q.type, q);
+      const chosen = new Set(first.values());
+      for (const q of questions) {
+        if (chosen.size >= limit) break;
+        chosen.add(q);
+      }
+      questions = questions.filter(q => chosen.has(q));
+    }
     startPractice(questions.map(question => question.id), { ...ui.setup });
   }
 
@@ -238,14 +279,20 @@
     startPractice(shuffle(pool).slice(0, 20).map(question => question.id), { title: "随机快练 · 20 题", order: "random" });
   }
 
-  function startChapterPractice(chapter) {
-    const questions = QUESTIONS.filter(question => question.chapter === chapter);
-    startPractice(questions.map(question => question.id), { title: `${chapter} · 章节练习`, chapter, order: "sequential" });
+  function chapterPool(chapter, subjective) {
+    return QUESTIONS.filter(q => (chapter === "all" || q.chapter === chapter) && isSubjective(q) === subjective);
+  }
+
+  function startChapterPractice(chapter, subjective) {
+    const questions = chapterPool(chapter, subjective);
+    const title = (chapter === "all" ? "全部" : chapter) + (subjective ? " · 大题背诵" : " · 单选练习");
+    startPractice(questions.map(q => q.id), { title, chapter, recite: subjective, order: "sequential" });
+
   }
 
   function startExam() {
     const exam = BANK.meta.exam;
-    const pick = (type, count) => shuffle(QUESTIONS.filter(question => question.type === type)).slice(0, count);
+    const pick = (type, count) => shuffle(QUESTIONS.filter(question => !question.supplemental && question.type === type)).slice(0, count);
     const groups = [
       pick("single", exam.singleCount),
       pick("multiple", exam.multipleCount),
@@ -265,10 +312,8 @@
     const favorites = new Set(state.favorites);
     const answered = getAnsweredIds();
     return QUESTIONS.filter(question => {
-      const setupType = ui.setup.type;
-      const typeMatch = setupType === "all"
-        || (setupType === "subjective" && ["short", "essay"].includes(question.type))
-        || question.type === setupType;
+      const typeMatch = !ui.setup.types.length || ui.setup.types.includes(question.type);
+
       const chapterMatch = ui.setup.chapter === "all" || question.chapter === ui.setup.chapter;
       let scopeMatch = true;
       if (ui.setup.scope === "unseen") scopeMatch = !answered.has(question.id);
@@ -279,6 +324,7 @@
   }
 
   function isAnswered(session, questionId) {
+    if (session.recited?.[questionId]) return true;
     const answer = session.answers[questionId];
     return Array.isArray(answer) ? answer.length > 0 : typeof answer === "string" && answer.trim().length > 0;
   }
@@ -371,28 +417,25 @@
     return `
       <section class="home-hero">
         <div class="hero-copy">
-          <span class="eyebrow">MARXISM · 26—27—1</span>
-          <h1>把 ${QUESTIONS.length} 道题，<br>练成自己的<em>底气。</em></h1>
-          <p>马克思主义基本原理复习题库。章节精练、全真模考、错题重练与主观题自评，让每一次作答都有回响。</p>
+          <h1>马克思主义基本原理</h1>
+
           <div class="hero-actions">
-            <button class="primary-button accent" data-action="quick-start">开始今日快练 ${icon("arrow")}</button>
+            <button class="primary-button accent" data-action="quick-start">随机快练 20 题 ${icon("arrow")}</button>
             <button class="secondary-button" data-route="exam">${icon("exam")} 进入模拟考</button>
           </div>
-          <div class="hero-footnote">${icon("check")} 客观题原库答案 · 主观题分层参考答案 · 自动保存</div>
         </div>
         <div class="hero-art">
           <div class="orbit" style="--progress:${progress}">
             <div class="orbit-content"><strong>${progress}<small>%</small></strong><span>题库学习进度</span></div>
           </div>
-          <div class="art-note">${icon("spark")} 已练 ${answered.size} / ${QUESTIONS.length} 题</div>
         </div>
       </section>
 
       <section class="stats-grid">
-        ${statCard("题库总量", QUESTIONS.length, "题", "book", "含 16 道主观题")}
-        ${statCard("已完成", answered.size, "题", "practice", `还有 ${QUESTIONS.length - answered.size} 题待练`)}
-        ${statCard("客观题正确率", accuracy === null ? "—" : accuracy, accuracy === null ? "" : "%", "target", accuracy === null ? "作答后生成" : "按全部作答计算")}
-        ${statCard("待复习", wrongCount, "题", "refresh", wrongCount ? "建议优先重练" : "当前没有错题")}
+        ${statCard("题库总量", QUESTIONS.length, "题", "book")}
+        ${statCard("已完成", answered.size, "题", "practice")}
+        ${statCard("客观题正确率", accuracy === null ? "—" : accuracy, accuracy === null ? "" : "%", "target")}
+        ${statCard("待复习", wrongCount, "题", "refresh")}
       </section>
 
       ${active && activeQuestion ? `
@@ -405,33 +448,37 @@
           <button class="primary-button" data-action="continue-session">继续作答 ${icon("arrow")}</button>
         </section>` : ""}
 
-      <div class="section-header">
-        <div><h2>按章节，循序渐进</h2><p>单选题按原题库章节编排，点击即可开始</p></div>
-        <button class="section-link" data-route="practice">自定义练习 ${icon("chevron")}</button>
-      </div>
-      <section class="chapter-grid">
-        ${chapters.map((chapter, index) => {
-          const questions = QUESTIONS.filter(question => question.chapter === chapter);
-          const done = questions.filter(question => answered.has(question.id)).length;
-          const percent = Math.round(done / questions.length * 100);
-          return `<button class="chapter-card paper-card" data-action="start-chapter" data-chapter="${chapter}" data-number="${String(index + 1).padStart(2, "0")}">
-            <span class="chapter-no">CHAPTER ${String(index + 1).padStart(2, "0")}</span>
-            <h3>${chapter}</h3>
-            <span class="chapter-count">${questions.length} 道单选题</span>
-            <div class="progress-track"><span style="width:${percent}%"></span></div>
-            <div class="chapter-progress"><span>${done} 题已练</span><span>${percent}%</span></div>
-          </button>`;
-        }).join("")}
-      </section>
-      <div class="info-strip">${icon("info")}<span>${BANK.meta.answerNotice} 答题记录默认只保存在当前浏览器，可在“学习记录”中导出备份。</span></div>
+      ${renderChapters(chapters.filter(c => chapterPool(c, true).length), true, answered)}
+      ${renderChapters(chapters, false, answered)}
     `;
   }
 
-  function statCard(label, value, unit, iconName, note) {
+  function renderChapters(chapters, subjective, answered) {
+    return `
+      <div class="section-header">
+        <h2>${subjective ? "主观题背诵" : "单选题练习"}</h2>
+        ${subjective
+          ? `<button class="section-link" data-action="start-chapter" data-subjective="true" data-chapter="all">全部大题 ${icon("chevron")}</button>`
+          : `<button class="section-link" data-route="practice">自由组题 ${icon("chevron")}</button>`}
+      </div>
+      <section class="chapter-grid ${subjective ? "recite-grid" : ""}">
+        ${chapters.map(chapter => {
+          const questions = chapterPool(chapter, subjective);
+          const done = questions.filter(q => answered.has(q.id)).length;
+          return `<button class="chapter-card paper-card" data-action="start-chapter" data-chapter="${chapter}" data-subjective="${subjective}">
+            <h3>${chapter}</h3><span class="chapter-count">${done} / ${questions.length} 题已练</span>
+            <div class="progress-track"><span style="width:${done / questions.length * 100}%"></span></div>
+          </button>`;
+        }).join("")}
+      </section>
+
+    `;
+  }
+
+  function statCard(label, value, unit, iconName) {
     return `<article class="stat-card paper-card">
       <div class="stat-label">${label}</div>
       <div class="stat-value">${value}<small>${unit}</small></div>
-      <div class="stat-note muted">${note}</div>
       <div class="stat-icon">${icon(iconName)}</div>
     </article>`;
   }
@@ -442,7 +489,7 @@
     const chapters = [...new Set(QUESTIONS.map(question => question.chapter))];
     return `
       <div class="page-heading">
-        <div><span class="eyebrow">PRACTICE STUDIO</span><h1>自由练习</h1><p>按你的节奏选题，答完一题，弄懂一题。</p></div>
+        <div><h1>自由练习</h1></div>
         <button class="secondary-button heading-action" data-action="quick-start">${icon("spark")} 随机快练 20 题</button>
       </div>
       ${active?.mode === "practice" ? `<div class="continue-card paper-card" style="margin:0 0 18px">
@@ -451,20 +498,18 @@
       <div class="setup-layout">
         <section class="setup-main paper-card">
           <div class="form-section">
-            <div class="form-label">选择题型 <small>可专练客观题或主观题</small></div>
+            <div class="form-label">题型（可多选）</div>
             <div class="choice-row">
-              ${choiceChip("setup-type", "type", "all", "全部题型", ui.setup.type)}
-              ${choiceChip("setup-type", "type", "single", "单选题", ui.setup.type)}
-              ${choiceChip("setup-type", "type", "multiple", "多选题", ui.setup.type)}
-              ${choiceChip("setup-type", "type", "short", "简答题", ui.setup.type)}
-              ${choiceChip("setup-type", "type", "essay", "论述题", ui.setup.type)}
-              ${choiceChip("setup-type", "type", "subjective", "主观题", ui.setup.type)}
+              ${Object.entries({ all: "全部题型", single: "单选题", multiple: "多选题", subjective: "主观题", short: "简答题", essay: "论述题" }).map(([value, label]) => {
+                const checked = value === "all" ? !ui.setup.types.length : typeGroup(value).every(t => ui.setup.types.includes(t));
+                return `<label class="choice-chip"><input type="checkbox" data-action="setup-change" data-key="types" value="${value}" ${checked ? "checked" : ""}><span>${label}</span></label>`;
+              }).join("")}
             </div>
           </div>
           <div class="form-section">
-            <div class="form-label">题目范围 <small>章节按原文组织，多选与主观题集中排列</small></div>
+            <div class="form-label">章节</div>
             <select class="select" data-action="setup-change" data-key="chapter" aria-label="选择章节">
-              <option value="all" ${ui.setup.chapter === "all" ? "selected" : ""}>全部章节与题型</option>
+              <option value="all" ${ui.setup.chapter === "all" ? "selected" : ""}>全部章节</option>
               ${chapters.map(chapter => `<option value="${chapter}" ${ui.setup.chapter === chapter ? "selected" : ""}>${chapter}</option>`).join("")}
             </select>
           </div>
@@ -485,7 +530,7 @@
             </div>
           </div>
           <div class="form-section">
-            <div class="form-label">本场题量 <small>实际题量不会超过筛选结果</small></div>
+            <div class="form-label">本场题量</div>
             <div class="choice-row">
               ${["10", "20", "50", "all"].map(value => choiceChip("setup-count", "count", value, value === "all" ? "全部" : `${value} 题`, ui.setup.count)).join("")}
             </div>
@@ -494,12 +539,6 @@
         <aside class="setup-side paper-card">
           <h3>本场练习</h3>
           <div class="selection-count"><strong>${ui.setup.count === "all" ? count : Math.min(count, Number(ui.setup.count))}</strong><span>道题已就绪</span></div>
-          <ul class="rule-list">
-            <li>${icon("check")}<span>单选、多选提交后立即反馈</span></li>
-            <li>${icon("check")}<span>多选少选或多选均不得分</span></li>
-            <li>${icon("check")}<span>主观题先作答，再对照参考答案</span></li>
-            <li>${icon("check")}<span>刷新页面也能继续上次进度</span></li>
-          </ul>
           <button class="primary-button full-width" data-action="start-configured" ${count === 0 ? "disabled" : ""}>开始练习 ${icon("arrow")}</button>
           ${count === 0 ? `<p class="muted" style="font-size:11px;text-align:center">当前没有符合条件的题目，请调整筛选。</p>` : ""}
         </aside>
@@ -516,7 +555,7 @@
     const active = getActiveSession();
     return `
       <div class="page-heading">
-        <div><span class="eyebrow">MOCK EXAMINATION</span><h1>模拟考试</h1><p>按原题库结构与评分规则随机组卷，给复习一次真实检验。</p></div>
+        <div><h1>模拟考试</h1></div>
       </div>
       ${active?.mode === "exam" ? `<div class="continue-card paper-card" style="margin:0 0 18px">
         <div class="continue-icon">${icon("exam")}</div><div class="continue-copy"><strong>你有一场未交卷的模拟考试</strong><span>倒计时仍在继续，答案已自动保存</span></div>
@@ -586,14 +625,16 @@
           <div class="question-meta">
             <span class="tag ${TYPE[question.type].color === "cinnabar" ? "cinnabar" : TYPE[question.type].color === "green" ? "green" : TYPE[question.type].color === "amber" ? "amber" : ""}">${TYPE[question.type].label}</span>
             <span class="tag neutral">${question.chapter}</span>
-            <span class="question-source">原题号 ${question.originalNumber}</span>
+            <span class="question-source">${question.supplemental ? "AI 补充题" : "原题号 " + question.originalNumber}</span>
             <button class="favorite-button ${isFavorite ? "active" : ""}" data-action="toggle-favorite" data-id="${question.id}" aria-label="${isFavorite ? "取消收藏" : "收藏题目"}">${icon("bookmark")}</button>
           </div>
           <h1 class="question-stem"><span class="question-index">${String(session.currentIndex + 1).padStart(2, "0")}.</span>${escapeHTML(question.stem)}</h1>
-          ${question.type === "multiple" ? `<div class="multi-hint">${icon("info")} 多选题：可反复勾选，选满 ${question.answer.length} 项后自动判分；少选或多选均不得分</div>` : ""}
+          ${question.type === "multiple" ? `<div class="multi-hint">${icon("info")} ${session.mode === "exam" ? "可选多项，交卷后判分" : "选满 " + question.answer.length + " 项后自动判分"}</div>` : ""}
           ${["single", "multiple"].includes(question.type)
             ? renderOptions(question, answer, revealed)
-            : renderSubjectiveEditor(question, answer, revealed)}
+            : revealed && !answer ? "" : session.config.recite && !revealed
+              ? `<details ${answer ? "open" : ""}><summary>默写答案</summary>${renderSubjectiveEditor(question, answer, false)}</details>`
+              : renderSubjectiveEditor(question, answer, revealed)}
           ${revealed && ["single", "multiple"].includes(question.type) ? renderObjectiveFeedback(question, answer, correct) : ""}
           ${revealed && ["short", "essay"].includes(question.type) ? renderReferenceAnswer(question) : ""}
           <div class="question-actions">
@@ -602,7 +643,7 @@
               <button class="ghost-button small-button mobile-palette-button" data-action="show-palette">${icon("grid")}<span class="button-label">答题卡</span></button>
             </div>
             <div class="question-actions-right">
-              ${!viewOnly && !revealed && session.mode === "practice" && ["short", "essay"].includes(question.type) ? `<button class="primary-button" data-action="submit-subjective">查看参考答案 ${icon("arrow")}</button>` : ""}
+              ${!viewOnly && !revealed && session.mode === "practice" && ["short", "essay"].includes(question.type) ? `<button class="primary-button" data-action="submit-subjective">${session.config.recite ? "对照答案并自评" : "查看参考答案"} ${icon("arrow")}</button>` : ""}
               ${revealed || viewOnly ? `<button class="primary-button" data-action="next-question">${session.currentIndex === session.questionIds.length - 1 ? (session.mode === "exam" && !viewOnly ? "检查并交卷" : viewOnly ? "返回学习报告" : "完成练习") : "下一题"} ${icon("arrow")}</button>` : ""}
               ${!viewOnly && session.mode === "exam" && !revealed ? `<button class="secondary-button" data-action="next-question">${session.currentIndex === session.questionIds.length - 1 ? "交卷" : "下一题"} ${icon("arrow")}</button>` : ""}
               ${!viewOnly && session.mode === "practice" && !revealed ? `<button class="secondary-button" data-action="next-question">${session.currentIndex === session.questionIds.length - 1 ? "结束" : "跳过"} ${icon("arrow")}</button>` : ""}
@@ -651,7 +692,6 @@
     return `<div class="feedback-card ${correct ? "correct" : "incorrect"}">
       <div class="feedback-heading">${icon(correct ? "check" : "close")} ${correct ? "回答正确" : "回答有误，别急，看清正确选项"}</div>
       <p>正确答案：<span class="correct-answer">${question.answer.join("、")}</span>${isAnswered({ answers: { [question.id]: answer } }, question.id) ? `　你的答案：${Array.isArray(answer) && answer.length ? answer.join("、") : "未作答"}` : "　你未作答"}</p>
-      <p class="muted">原题库仅提供答案，未附文字解析。可收藏本题，稍后重练。</p>
     </div>`;
   }
 
@@ -665,7 +705,7 @@
       <div class="answer-section"><h4>${question.type === "essay" ? "核心得分点" : "答题要点 · 70%"}</h4><ol class="key-points">${reference.keyPoints.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ol></div>
       <div class="answer-section"><h4>${question.type === "essay" ? "参考成文 · 约 600 字" : "适度分析 · 30%"}</h4><div class="answer-paragraphs">${reference.paragraphs.map(paragraph => `<p>${escapeHTML(paragraph)}</p>`).join("")}</div></div>
       <div class="answer-section"><h4>关键词自查</h4><div class="keyword-row">${reference.keywords.map(keyword => `<span class="tag neutral">${escapeHTML(keyword)}</span>`).join("")}</div></div>
-      <div class="self-review"><p>对照参考答案后，这题掌握得如何？</p><div class="self-review-actions">
+      <div class="self-review"><p>掌握程度</p><div class="self-review-actions">
         <button class="secondary-button small-button ${review === "review" ? "active" : ""}" data-action="self-review" data-value="review" data-id="${question.id}">${icon("refresh")} ${review === "review" ? "已加入复习" : "还需复习"}</button>
         <button class="primary-button small-button" data-action="self-review" data-value="mastered" data-id="${question.id}">${icon("check")} ${review === "mastered" ? "已标记掌握" : "基本掌握"}</button>
       </div></div>
@@ -694,7 +734,7 @@
     const scoreUnit = isExam ? "客观题得分 / 25" : "客观题正确率 %";
     return `<div class="result-page">
       <section class="result-hero">
-        <div><span class="eyebrow">LEARNING REPORT</span><h1>${title}</h1><p>${formatDate(session.completedAt, true)} · 用时 ${formatDuration(stats.elapsed)} · ${stats.answered}/${stats.total} 题已作答</p>
+        <div><h1>${title}</h1><p>${formatDate(session.completedAt, true)} · 用时 ${formatDuration(stats.elapsed)} · ${stats.answered}/${stats.total} 题已作答</p>
           <div class="result-actions">
             <button class="primary-button" data-action="${isExam ? "confirm-start-exam" : "quick-start"}">${icon("refresh")} ${isExam ? "再考一场" : "再练一组"}</button>
             <button class="secondary-button" data-route="review">复习待巩固题</button>
@@ -733,7 +773,7 @@
     const ids = (tabs[ui.reviewTab] || []).map(id => QUESTION_MAP.has(id) ? id : null).filter(Boolean);
     const labels = { wrong: "待复习错题", favorites: "我的收藏", mastered: "已掌握" };
     return `
-      <div class="page-heading"><div><span class="eyebrow">REVIEW & COLLECTION</span><h1>错题与收藏</h1><p>把薄弱处留下来，把真正掌握的内容放下。</p></div>
+      <div class="page-heading"><div><h1>错题与收藏</h1></div>
         ${ids.length ? `<button class="primary-button heading-action" data-action="start-review-queue">${icon("refresh")} 练当前 ${ids.length} 题</button>` : ""}</div>
       <div class="review-toolbar">
         <div class="filter-tabs">
@@ -763,8 +803,7 @@
       ${["single", "multiple"].includes(question.type) ? `<div class="review-card-stats"><strong>${progress.wrongCount}</strong>次答错<br>连对 ${progress.correctStreak}/2</div>` : ""}
       <div class="review-card-actions">
         <button class="icon-button favorite-button ${favorite ? "active" : ""}" data-action="toggle-favorite" data-id="${question.id}" aria-label="${favorite ? "取消收藏" : "收藏"}">${icon("bookmark")}</button>
-        <button class="secondary-button small-button" data-action="start-one" data-id="${question.id}">练这道</button>
-        <button class="primary-button small-button" data-action="start-one" data-id="${question.id}">${icon("arrow")}</button>
+        <button class="primary-button small-button" data-action="start-review-queue" data-id="${question.id}">从这里练 ${icon("arrow")}</button>
       </div>
     </article>`;
   }
@@ -776,12 +815,12 @@
     const totalSeconds = completed.reduce((sum, session) => sum + sessionStats(session).elapsed, 0);
     const chapters = [...new Set(QUESTIONS.filter(question => question.type === "single").map(question => question.chapter))];
     return `
-      <div class="page-heading"><div><span class="eyebrow">LEARNING JOURNEY</span><h1>学习记录</h1><p>不虚构学习数据，每一次作答都来自你在这里的真实练习。</p></div></div>
+      <div class="page-heading"><div><h1>学习记录</h1></div></div>
       <section class="stats-grid" style="margin-top:0">
-        ${statCard("累计练习", answered.size, "题", "practice", `覆盖题库 ${Math.round(answered.size / QUESTIONS.length * 100)}%`)}
-        ${statCard("客观题正确率", accuracy === null ? "—" : accuracy, accuracy === null ? "" : "%", "target", `${state.attempts.filter(attempt => attempt.correct !== null).length} 次客观作答`)}
-        ${statCard("完成场次", completed.length, "场", "history", "练习与模拟考试")}
-        ${statCard("累计用时", totalSeconds ? Math.round(totalSeconds / 60) : 0, "分钟", "exam", "按已完成场次计算")}
+        ${statCard("累计练习", answered.size, "题", "practice")}
+        ${statCard("客观题正确率", accuracy === null ? "—" : accuracy, accuracy === null ? "" : "%", "target")}
+        ${statCard("完成场次", completed.length, "场", "history")}
+        ${statCard("累计用时", totalSeconds ? Math.round(totalSeconds / 60) : 0, "分钟", "exam")}
       </section>
       <div class="section-header"><div><h2>章节覆盖</h2><p>至少作答过一次即计为已练</p></div></div>
       <section class="record-panel paper-card">
@@ -956,7 +995,7 @@
       iconName: "book",
       confirmText: "开始复习",
       cancelText: "关闭",
-      body: `<ul><li><strong>自由练习：</strong>客观题确认后立即显示正误；主观题先写答案，再查看要点与参考成文。</li><li><strong>错题复习：</strong>客观题连续答对 2 次后标记掌握，历史不会删除；主观题由你主动标记。</li><li><strong>模拟考试：</strong>随机抽取 26 题，计时 120 分钟，交卷后统一复盘。</li><li><strong>快捷键：</strong>数字键 1—5 选择 A—E，方向键左右切换题目，F 收藏。</li><li><strong>数据保存：</strong>记录只存于当前浏览器，请定期在“学习记录”导出备份。</li></ul><p>${BANK.meta.answerNotice}</p>`,
+      body: `<ul><li><strong>自由练习：</strong>客观题确认后立即显示正误；主观题可默写或口述，查看答案后自评。</li><li><strong>错题复习：</strong>客观题连续答对 2 次后标记掌握，历史不会删除；主观题由你主动标记。</li><li><strong>模拟考试：</strong>随机抽取 26 题，计时 120 分钟，交卷后统一复盘。</li><li><strong>快捷键：</strong>数字键 1—5 选择 A—E，方向键左右切换题目，F 收藏。</li><li><strong>数据保存：</strong>记录只存于当前浏览器，请定期在“学习记录”导出备份。</li></ul><p>${BANK.meta.answerNotice}</p>`,
     });
   }
 
@@ -1020,7 +1059,7 @@
     const session = currentQuizSession();
     switch (action) {
       case "quick-start": startQuickPractice(); break;
-      case "start-chapter": startChapterPractice(element.dataset.chapter); break;
+      case "start-chapter": startChapterPractice(element.dataset.chapter, element.dataset.subjective === "true"); break;
       case "start-configured": startConfiguredPractice(); break;
       case "continue-session":
         ui.quizSessionId = null;
@@ -1075,7 +1114,13 @@
         break;
       }
       case "self-review":
-        state.selfReviews[element.dataset.id] = element.dataset.value;
+        const id = element.dataset.id;
+        if (session?.mode === "practice" && !session.completed && !isAnswered(session, id)) {
+          session.recited ??= {};
+          session.recited[id] = true;
+          recordAttempt(session, QUESTION_MAP.get(id), "", null);
+        }
+        state.selfReviews[id] = element.dataset.value;
         saveState();
         render();
         showToast(element.dataset.value === "mastered" ? "已标记为基本掌握" : "已加入待复习");
@@ -1100,10 +1145,12 @@
       case "review-tab": ui.reviewTab = element.dataset.tab; render(); break;
       case "start-review-queue": {
         const map = { wrong: getWrongIds(), favorites: state.favorites, mastered: getMasteredIds() };
-        startPractice(map[ui.reviewTab], { title: ui.reviewTab === "wrong" ? "错题重练" : ui.reviewTab === "favorites" ? "收藏题练习" : "掌握题回顾" });
+        const ids = map[ui.reviewTab].filter(id => QUESTION_MAP.has(id));
+        const index = Math.max(0, ids.indexOf(element.dataset.id));
+        startPractice([...ids.slice(index), ...ids.slice(0, index)], { title: ui.reviewTab === "wrong" ? "错题重练" : ui.reviewTab === "favorites" ? "收藏题练习" : "掌握题回顾" });
         break;
       }
-      case "start-one": startPractice([element.dataset.id], { title: "单题巩固" }); break;
+
       case "show-help": showHelp(); break;
       case "close-modal": closeModal(); break;
       case "backdrop-close": if (event.target === element) closeModal(); break;
@@ -1137,7 +1184,15 @@
   document.addEventListener("change", event => {
     const element = event.target.closest('[data-action="setup-change"]');
     if (element) {
-      ui.setup[element.dataset.key] = element.value;
+      if (element.dataset.key === "types") {
+        const selected = new Set(ui.setup.types);
+        if (element.value === "all") selected.clear();
+        else for (const type of typeGroup(element.value)) {
+          if (element.checked) selected.add(type);
+          else selected.delete(type);
+        }
+        ui.setup.types = [...selected];
+      } else ui.setup[element.dataset.key] = element.value;
       render();
     }
   });
@@ -1202,7 +1257,7 @@
 
   window.addEventListener("beforeunload", () => saveState());
 
-  if (!BANK || QUESTIONS.length !== 199) {
+  if (!BANK || BANK.questions?.length !== BANK.meta.total) {
     app.innerHTML = `<section class="empty-state paper-card"><h2>题库加载失败</h2><p>请确认 data/questions.js 与 index.html 位于同一项目目录。</p></section>`;
     return;
   }

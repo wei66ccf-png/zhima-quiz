@@ -588,3 +588,33 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Compact home and chapter navigation */
+.side-quote { display: none; }
+.home-hero { min-height: 0; }
+.hero-copy { align-self: center; padding: 32px; }
+.hero-copy h1 { font-size: clamp(25px, 3vw, 38px); margin: 0; }
+.hero-actions { margin-top: 20px; }
+.hero-art { min-height: 200px; }
+.orbit { width: 142px; height: 142px; }
+.orbit-content strong { font-size: 34px; }
+.orbit-content span { letter-spacing: 0; }
+.stat-card { min-height: 0; padding: 15px 18px; }
+.section-header { margin: 24px 0 12px; }
+.chapter-card { padding: 16px; min-height: 0; }
+.chapter-card h3 { margin: 0 0 4px; font-size: 18px; }
+.chapter-card .chapter-count { font-size: 12px; }
+.recite-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.recite-grid h3 { color: var(--cinnabar); }
+.recite-grid .progress-track span { background: var(--cinnabar); }
+.question-card summary { color: var(--indigo); cursor: pointer; padding: 10px 0; }
+.choice-chip input[type=checkbox]:checked + span::before { content: "✓"; }
+@media (max-width: 820px) {
+  .hero-art { display: none; }
+  .hero-copy { padding: 22px 16px; }
+  .hero-actions { gap: 8px; margin-top: 16px; }
+  .hero-actions button { font-size: 13px; white-space: nowrap; }
+  .recite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-header h2 { font-size: 19px; }
+  .review-card-actions button { padding-inline: 9px; }
+}
