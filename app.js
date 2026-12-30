@@ -923,9 +923,18 @@
   }
 
   function renderObjectiveFeedback(question, answer, correct) {
-    return `<div class="feedback-card ${correct ? "correct" : "incorrect"}">
-      <div class="feedback-heading">${icon(correct ? "check" : "close")} ${correct ? "回答正确" : "回答有误，别急，看清正确选项"}</div>
-      <p>正确答案：<span class="correct-answer">${question.answer.join("、")}</span>${isAnswered({ answers: { [question.id]: answer } }, question.id) ? `　你的答案：${Array.isArray(answer) && answer.length ? answer.join("、") : "未作答"}` : "　你未作答"}</p>
+    const selected = Array.isArray(answer) ? answer : [];
+    const status = !selected.length ? "未作答" : correct ? "回答正确" : "回答有误";
+    const missing = question.answer.filter(label => !selected.includes(label));
+    const extra = selected.filter(label => !question.answer.includes(label));
+    const differences = selected.length && question.type === "multiple"
+      ? [missing.length && "漏选 " + missing.join("、"), extra.length && "错选 " + extra.join("、")].filter(Boolean)
+      : [];
+    return `<div class="feedback-card ${!selected.length ? "neutral" : correct ? "correct" : "incorrect"}">
+      <div class="feedback-heading">${icon(!selected.length ? "info" : correct ? "check" : "close")} ${status}</div>
+      <p>正确答案：<span class="correct-answer">${question.answer.join("、")}</span>${selected.length ? "　你的答案：" + escapeHTML(selected.join("、")) : ""}</p>
+      ${differences.length ? `<p>${differences.join("　")}</p>` : ""}
+      ${question.explanation ? `<p class="answer-explanation" style="line-height:1.8;font-size:14px"><strong>解析　</strong>${escapeHTML(question.explanation)}</p>` : ""}
     </div>`;
   }
 

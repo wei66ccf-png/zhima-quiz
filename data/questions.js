@@ -7,7 +7,7 @@ window.QUESTION_BANK = {
     "total": 199,
     "objectiveTotal": 183,
     "subjectiveTotal": 16,
-    "answerNotice": "客观题答案来自原题库；主观题参考答案为 AI 辅助整理，非官方标准答案。",
+    "answerNotice": "选择题答案沿用原题库。选择题解析和主观题参考答案由 AI 辅助整理，供复习参考。",
     "exam": {
       "durationMinutes": 120,
       "singleCount": 15,
@@ -49,7 +49,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "社会根源看经济条件。资本主义发展使生产社会化与私人占有的矛盾日益暴露，工人斗争则属于阶级基础。",
       "order": 1
     },
     {
@@ -79,7 +79,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "1848年《共产党宣言》发表，公开阐明了新理论的基本观点和政治纲领，标志着马克思主义正式诞生。",
       "order": 2
     },
     {
@@ -109,7 +109,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "《反杜林论》分哲学、政治经济学和社会主义三部分，恰好对应题干所说的全面阐述。",
       "order": 3
     },
     {
@@ -139,7 +139,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "科学社会主义把唯物史观和剩余价值学说用于说明社会发展趋势和无产阶级的解放道路，因而是理论结论。",
       "order": 4
     },
     {
@@ -169,7 +169,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "实践把主体与客体、认识世界与改造世界联系起来，使新世界观超越了旧唯物主义的直观性。",
       "order": 5
     },
     {
@@ -199,7 +199,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "三个来源分别对应哲学、政治经济学和社会主义思想。细胞学说等属于自然科学前提。",
       "order": 6
     },
     {
@@ -223,13 +223,13 @@ window.QUESTION_BANK = {
         },
         {
           "label": "D",
-          "text": "唯物史观与唯心史观的对立 第一章"
+          "text": "唯物史观与唯心史观的对立"
         }
       ],
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "唯物史观把唯物主义贯彻到社会历史领域，由此形成两种历史观的对立。其他三组争论早已存在。",
       "order": 7
     },
     {
@@ -259,7 +259,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "世界的本原是什么与世界怎样存在是两个不同问题。唯物主义也可能采取形而上学的方法。",
       "order": 8
     },
     {
@@ -289,7 +289,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "意识反映的内容来自客观世界，但由主体以感觉、概念等形式加工和表达。",
       "order": 9
     },
     {
@@ -319,7 +319,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "本质属性决定事物之所以是它自身。数量不同的对象仍可属于同一类事物。",
       "order": 10
     },
     {
@@ -327,7 +327,7 @@ window.QUESTION_BANK = {
       "type": "single",
       "chapter": "第一章",
       "originalNumber": 4,
-      "stem": "哲学的基础问题是（ ）",
+      "stem": "哲学的基本问题是（ ）",
       "options": [
         {
           "label": "A",
@@ -349,7 +349,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "哲学基本问题包含思维与存在何者为第一性，以及思维能否认识存在两个方面。",
       "order": 11
     },
     {
@@ -379,7 +379,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "心理状态会影响工作表现和身体反应，体现了意识对行为和生理活动的调节作用。",
       "order": 12
     },
     {
@@ -387,7 +387,7 @@ window.QUESTION_BANK = {
       "type": "single",
       "chapter": "第一章",
       "originalNumber": 6,
-      "stem": "唯物辩证法的扬弃范围是指（ ）",
+      "stem": "唯物辩证法的“扬弃”范畴是指（ ）",
       "options": [
         {
           "label": "A",
@@ -409,7 +409,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "扬弃包含克服消极因素和保留积极因素，兼有发展的中断性和连续性。",
       "order": 13
     },
     {
@@ -439,7 +439,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "矛盾双方既相互依存又相互排斥，前者体现同一性，后者体现斗争性。",
       "order": 14
     },
     {
@@ -469,7 +469,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "五行说用具体物质形态解释世界本原，具有唯物主义方向，也有古代认识的直观局限。",
       "order": 15
     },
     {
@@ -499,7 +499,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "“时不再来”强调时间只能向一个方向流逝，过去的时刻不可逆转。",
       "order": 16
     },
     {
@@ -529,7 +529,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "前一句承认河水流动与河流相对稳定并存。后一句否认相对静止，连辨认同一条河都成了不可能。",
       "order": 17
     },
     {
@@ -559,7 +559,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "两者都承认世界只有一个本原，分歧在于把物质还是精神作为本原。",
       "order": 18
     },
     {
@@ -589,7 +589,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "人相对地面静止，同时随地球自转而运动。静止取决于参照系和条件。",
       "order": 19
     },
     {
@@ -619,7 +619,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "在度的范围内，数量增减不改变根本性质。越过临界点才发生质变，快慢和显著程度都不足以判定。",
       "order": 20
     },
     {
@@ -649,7 +649,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "度是保持原有性质的数量区间，关节点只是这个区间的边界。",
       "order": 21
     },
     {
@@ -679,7 +679,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "新事物符合发展规律和前进方向，初期也可能力量弱小。出现得晚不一定具有发展前途。",
       "order": 22
     },
     {
@@ -709,7 +709,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "否定之否定说明发展总体前进、道路曲折。动力看对立统一，状态看量变质变。",
       "order": 23
     },
     {
@@ -739,7 +739,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "惠能把风和幡的运动归结为心动，从而把精神当成运动的主体。",
       "order": 24
     },
     {
@@ -769,7 +769,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "恩格斯所说的基本问题统摄了本原问题和可知性问题，即思维与存在的关系。",
       "order": 25
     },
     {
@@ -799,7 +799,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "“过”和“不及”分别越过或未达到适宜的数量界限，要求在把握质与量的统一中掌握分寸。",
       "order": 26
     },
     {
@@ -829,7 +829,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "天体运行不因君主贤暴而改变，体现古代对自然规律客观性的直观认识。",
       "order": 27
     },
     {
@@ -859,7 +859,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "“移入”说明意识有客观来源，“改造”说明人脑会主动加工。人脑是器官，客观现实才是源泉。",
       "order": 28
     },
     {
@@ -889,7 +889,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "把个人意念当成能够直接改变物质的力量，忽略了意识必须通过实践才能作用于客观世界。",
       "order": 29
     },
     {
@@ -919,7 +919,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "客观辩证法指客观世界自身的联系和发展，主观辩证法是这些规律在思维中的反映。",
       "order": 30
     },
     {
@@ -949,7 +949,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "长厚写过头变成虚伪，多智写过头近乎神异，说明超过适当限度会改变描写的性质。",
       "order": 31
     },
     {
@@ -979,7 +979,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "“光明”指前进方向，“曲折”指实现过程，两者统一是螺旋式发展的特点。",
       "order": 32
     },
     {
@@ -1009,7 +1009,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "每一方都以对方为存在前提。材料没有描述双方在条件变化后互换位置。",
       "order": 33
     },
     {
@@ -1039,7 +1039,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "图像是共同的客观来源，观察角度不同会形成不同映象，差异本身不能证明都是歪曲。",
       "order": 34
     },
     {
@@ -1069,7 +1069,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "鸟叫与人的祸福之间缺乏客观依据。承认普遍联系不能随意编造具体联系。",
       "order": 35
     },
     {
@@ -1099,7 +1099,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "题眼是“水土异也”。环境条件不同使结果不同，分析变化要看具体条件。",
       "order": 36
     },
     {
@@ -1129,7 +1129,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "历史过程存在客观规律，才可能从以往实践中总结经验。运用经验仍要考虑新条件。",
       "order": 37
     },
     {
@@ -1159,7 +1159,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "从少年成长到沧海桑田，都说明物质处于运动中。物质的唯一特性是客观实在性。",
       "order": 38
     },
     {
@@ -1189,7 +1189,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "只有在相对稳定的参照和状态中才能辨认具体变化，静止本身也是运动的特殊状态。",
       "order": 39
     },
     {
@@ -1219,7 +1219,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "时间表现物质运动的持续性和顺序性，空间表现其广延性和伸张性，两者都离不开物质运动。",
       "order": 40
     },
     {
@@ -1249,7 +1249,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "经济发展促进稳定，稳定又反过来促进经济发展，原来的结果成为新的原因。",
       "order": 41
     },
     {
@@ -1279,7 +1279,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "这里的“分离”指机器能模拟和承担部分信息处理功能，不能据此推出人的全部意识都可还原为算法。",
       "order": 42
     },
     {
@@ -1309,7 +1309,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "有无现实根据决定可能与不可能，条件是否充分则影响可能性能否立即实现。",
       "order": 43
     },
     {
@@ -1333,13 +1333,13 @@ window.QUESTION_BANK = {
         },
         {
           "label": "D",
-          "text": "要坚持两点论和重点论的统一 第 2 章"
+          "text": "要坚持两点论和重点论的统一"
         }
       ],
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "总体谋划要求兼顾各方面，牵住牛鼻子要求抓主要矛盾，两者分别体现两点论和重点论。",
       "order": 44
     },
     {
@@ -1369,7 +1369,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "认识以客观事物为对象，又包含主体的选择、加工和概括，因而超出直观反映。",
       "order": 45
     },
     {
@@ -1399,7 +1399,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "从物到思想承认物质第一性，从思想到物把意识当作出发点，分歧在认识路线的哲学前提。",
       "order": 46
     },
     {
@@ -1429,7 +1429,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "在实践中，主体既接受客体信息，也主动加工信息。只讲选择或建构都遗漏了客观来源。",
       "order": 47
     },
     {
@@ -1459,7 +1459,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "已经获得的真理有适用范围和认识深度的限制，仍能扩展和深化。这不取消真理与谬误的界限。",
       "order": 48
     },
     {
@@ -1489,7 +1489,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "理论可以说明如何改变对象，实践则能把观念中的方案转化为现实结果。",
       "order": 49
     },
     {
@@ -1519,7 +1519,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "经常接触只意味着熟悉现象，揭示本质和规律还要经过分析、概括与实践检验。",
       "order": 50
     },
     {
@@ -1549,7 +1549,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "能付诸实施只表明方案可操作。检验认识要把依据认识作出的预期同客观实践结果相对照。",
       "order": 51
     },
     {
@@ -1579,7 +1579,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "预测只给出未来的可能图景，创造则通过实践使可能成为现实，突出实践的直接现实性。",
       "order": 52
     },
     {
@@ -1609,7 +1609,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "音乐是感受的对象，欣赏又需要主体具备相应能力。认识产生于两者的相互作用。",
       "order": 53
     },
     {
@@ -1639,7 +1639,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "居住者经历漏雨，百姓感受政策效果，说明亲身实践提供认识材料。直接经验仍需分析和检验。 D 中的“直接经验即实践”表述不严谨，直接经验是从实践中获得的认识。",
       "order": 54
     },
     {
@@ -1669,7 +1669,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "“知道”与“做到”的区别在于是否把理论变成实际成果，这就是实践的直接现实性。",
       "order": 55
     },
     {
@@ -1699,7 +1699,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "真理要求主观认识符合客观实际。实践能把两者联系起来并产生可供检验的客观结果。 C 的表述笼统，D 对应教材中的完整提法。",
       "order": 56
     },
     {
@@ -1729,7 +1729,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "人能借助概念和推理理解看到的现象，所以感官的识别能力不能只用视力远近衡量。",
       "order": 57
     },
     {
@@ -1759,7 +1759,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "前者把认识和利用客观必然性作为自由的条件，后者把个人意愿绝对化，忽视客观限制。",
       "order": 58
     },
     {
@@ -1789,7 +1789,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "评价人工智能有益还是有害，考察的是技术属性与人的需要之间的关系，属于价值评价。",
       "order": 59
     },
     {
@@ -1819,7 +1819,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "“有准备”指已有知识和理论帮助人从偶然现象中识别有意义的线索，比笼统说能动性更具体。",
       "order": 60
     },
     {
@@ -1849,7 +1849,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "“决心”点明行动前已有目的，人能按自觉设定的目标改造世界。",
       "order": 61
     },
     {
@@ -1879,7 +1879,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "生产提出研究自然力的新要求，推动科学探索，体现实践不断给认识提出新课题。",
       "order": 62
     },
     {
@@ -1909,7 +1909,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "线上博物馆突破参观的时空限制，扩大文化实践的范围。虚拟技术仍依赖现实设备和人的活动。",
       "order": 63
     },
     {
@@ -1939,7 +1939,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "社会认可和眼前有用都不能替代认识与客观实际相符合这个条件。",
       "order": 64
     },
     {
@@ -1969,7 +1969,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "同一条件下对同一对象的真理性认识具有一致性，不同主体的需要不同，价值关系可以多样。",
       "order": 65
     },
     {
@@ -1993,13 +1993,13 @@ window.QUESTION_BANK = {
         },
         {
           "label": "D",
-          "text": "由人的主观愿望决定的 第三章"
+          "text": "由人的主观愿望决定的"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "客体属性只提供潜在用途。人在实践中把这些属性用于满足需要，潜在价值才成为现实价值。",
       "order": 66
     },
     {
@@ -2029,7 +2029,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "思维与存在的关系落实到历史领域，就表现为社会意识与社会存在的关系。",
       "order": 67
     },
     {
@@ -2059,7 +2059,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "判断上层建筑促进还是阻碍社会发展，要看它维护的经济基础是否适应生产力发展。",
       "order": 68
     },
     {
@@ -2089,7 +2089,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "工具直接体现人改造自然的能力。注意题干问的是生产力水平的物质标志。",
       "order": 69
     },
     {
@@ -2119,7 +2119,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "人总是在具体社会关系中生活和活动，脱离这些关系就无法说明现实的人的本质。",
       "order": 70
     },
     {
@@ -2149,7 +2149,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "历史通过有目的的人的活动形成，但活动受到既有条件制约，结果也未必符合个人愿望。",
       "order": 71
     },
     {
@@ -2179,7 +2179,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "上层建筑维护一定的经济基础。它对社会发展的作用，要结合这一基础是否有利于生产力来判断。",
       "order": 72
     },
     {
@@ -2209,7 +2209,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "使用何种工具、怎样劳动，最直接反映生产能力。产品数量还受投入规模等因素影响。",
       "order": 73
     },
     {
@@ -2243,7 +2243,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "经济制度规定基本关系，经济体制回答这些关系怎样组织、管理和运行。",
       "order": 74
     },
     {
@@ -2273,7 +2273,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "生产关系涉及生产资料归谁、生产中人与人的地位和产品分配。管理和协作只是其中一部分。",
       "order": 75
     },
     {
@@ -2303,7 +2303,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "生产方式规定人们赖以生活的物质条件和利益关系，进而制约动机与行为。",
       "order": 76
     },
     {
@@ -2319,7 +2319,7 @@ window.QUESTION_BANK = {
         },
         {
           "label": "B",
-          "text": "社会心理可以左右社会发展发向"
+          "text": "社会心理可以左右社会发展方向"
         },
         {
           "label": "C",
@@ -2333,7 +2333,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "消费预期等社会心理会通过购买和投资行为改变经济走势，体现社会意识的反作用。",
       "order": 77
     },
     {
@@ -2363,7 +2363,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "题眼是“先进生产力”。科技通过改进工具、工艺和劳动者技能体现先进性，区别于一般的物质标志。",
       "order": 78
     },
     {
@@ -2393,7 +2393,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "人们必须在一定的占有、协作和分配关系中生产，这些生产关系构成最基本的社会条件。",
       "order": 79
     },
     {
@@ -2423,7 +2423,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "生存需要是前提，生产满足这些需要的生活资料才是第一个历史活动。",
       "order": 80
     },
     {
@@ -2453,7 +2453,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "物质生活得到维持，其他社会活动才有条件展开。不能把生理欲望本身当作历史动力。",
       "order": 81
     },
     {
@@ -2483,7 +2483,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "相近的社会处境并不机械地产生同样的意识，体现社会意识与社会存在的不完全一致。",
       "order": 82
     },
     {
@@ -2513,7 +2513,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "“化自身”指文化影响人的观念、品格和行为，体现育人功能。",
       "order": 83
     },
     {
@@ -2543,7 +2543,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "《关于费尔巴哈的提纲》强调现实的人处在具体社会关系中，不能用抽象的共同属性代替。",
       "order": 84
     },
     {
@@ -2573,7 +2573,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "生产方式把生产力和生产关系统一起来，是社会存在中起决定作用的因素。",
       "order": 85
     },
     {
@@ -2603,7 +2603,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "不同步性和继承性也属于相对独立性的表现，但最突出的是观念通过实践改变社会现实。",
       "order": 86
     },
     {
@@ -2633,7 +2633,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "区分经济时代要看怎样生产、用什么劳动资料生产。相同产品可以用完全不同的工具制成。",
       "order": 87
     },
     {
@@ -2663,7 +2663,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "生产方式变革扩大分工、交换和交往，逐渐打破各地的封闭状态，推动世界历史形成。",
       "order": 88
     },
     {
@@ -2693,7 +2693,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "“自然历史过程”强调社会发展有客观规律。这些规律通过人的活动实现，社会与自然的过程并不相同。",
       "order": 89
     },
     {
@@ -2723,7 +2723,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "不同时代的创造不断积累为文明成果，材料强调实践的积极成果具有延续性。",
       "order": 90
     },
     {
@@ -2747,13 +2747,13 @@ window.QUESTION_BANK = {
         },
         {
           "label": "D",
-          "text": "历史人物都能起到推动社会前进的积极作用 第四章"
+          "text": "历史人物都能起到推动社会前进的积极作用"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "社会条件使某种历史角色成为需要，具体由拿破仑还是别人承担则有偶然性。",
       "order": 91
     },
     {
@@ -2783,7 +2783,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "织布等具体劳动生产有用物品，抽去形式后的一般人类劳动形成价值。两者是同一劳动的两个方面。",
       "order": 92
     },
     {
@@ -2813,7 +2813,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "利润率用剩余价值除以全部预付资本，即 m/(c+v)。只除以可变资本 v 得到的是剩余价值率。",
       "order": 93
     },
     {
@@ -2843,7 +2843,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "按商品货币理论，金银等自身凝结了社会劳动，才能用自己的价值表现其他商品的价值。",
       "order": 94
     },
     {
@@ -2873,7 +2873,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "个别企业率先提高效率，使个别价值低于社会价值，直接获得差额收益。相对剩余价值是技术普及后的社会结果。",
       "order": 95
     },
     {
@@ -2903,7 +2903,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "马克思从商品分析入手，因为商品交换是资本主义社会最普遍、最基本的经济关系。",
       "order": 96
     },
     {
@@ -2933,7 +2933,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "再生产持续提供物质资料，也使资本占有生产资料、工人出卖劳动力的关系不断再现。",
       "order": 97
     },
     {
@@ -2963,7 +2963,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "平均利润形成后，成本价格加平均利润构成生产价格，市场价格受供求影响围绕它波动。",
       "order": 98
     },
     {
@@ -2993,7 +2993,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "在商品货币的前提下，货币和其他商品都凝结着劳动，因而可以相互比较价值量。",
       "order": 99
     },
     {
@@ -3023,7 +3023,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "货币资本购买生产要素，生产资本组织生产，商品资本通过出售实现价值，划分依据是循环中承担的职能。",
       "order": 100
     },
     {
@@ -3053,7 +3053,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "考察商品交换要说明价值依托什么表现。商品必须对他人有用，其使用价值才可承载交换价值。",
       "order": 101
     },
     {
@@ -3083,7 +3083,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "题干列举的是货币形式的演变。按马克思对货币起源的分析，货币从商品中分离出来，固定充当一般等价物。",
       "order": 102
     },
     {
@@ -3113,7 +3113,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "社会再生产既要收回耗费的价值，也要买到所需实物，二者统一在社会总产品的实现问题中。",
       "order": 103
     },
     {
@@ -3143,7 +3143,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "各企业追求超额剩余价值促使新技术普及，生活资料价值下降，必要劳动时间缩短，剩余劳动时间相对延长。",
       "order": 104
     },
     {
@@ -3173,7 +3173,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "普通等价物只能在特定交换中表现别的商品的价值，货币则固定地为各种商品充当一般等价物。",
       "order": 105
     },
     {
@@ -3203,7 +3203,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "工人出售的是一定时间内的劳动力。工资表现为劳动的报酬，实际支付的是劳动力的价值或价格。",
       "order": 106
     },
     {
@@ -3233,7 +3233,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "不变资本与可变资本之比为 4∶1，可变资本为 100÷5＝20 万元。按题设利润等于剩余价值，15÷20＝75%。15% 是利润率。",
       "order": 107
     },
     {
@@ -3253,7 +3253,7 @@ window.QUESTION_BANK = {
         },
         {
           "label": "C",
-          "text": "实物补尝"
+          "text": "实物补偿"
         },
         {
           "label": "D",
@@ -3263,7 +3263,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "产品积压意味着商品卖不出去，已经投入的价值无法以货币形式收回，首先受阻的是价值补偿。",
       "order": 108
     },
     {
@@ -3293,7 +3293,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "新增价值中归资本家的剩余价值为 120－100＝20 万元。只有工资支出 10 万元属于可变资本，因此剩余价值率为 20÷10＝200%。",
       "order": 109
     },
     {
@@ -3323,7 +3323,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "劳动二重性解释商品为什么同时具有使用价值与价值，也为说明价值转移和新价值创造奠定基础。",
       "order": 110
     },
     {
@@ -3353,7 +3353,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "私人劳动能否得到社会承认要通过交换检验，卖不出去就难以实现其社会劳动的性质。",
       "order": 111
     },
     {
@@ -3383,7 +3383,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "同样劳动时间内产量增加，总价值量在其他条件不变时不变，所以单位商品价值量和必要劳动时间都下降。",
       "order": 112
     },
     {
@@ -3413,7 +3413,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "题干限定资本主义生产关系，判断标准是劳动是否为资本生产剩余价值，提供服务也可能满足这一条件。",
       "order": 113
     },
     {
@@ -3421,7 +3421,7 @@ window.QUESTION_BANK = {
       "type": "single",
       "chapter": "第四章",
       "originalNumber": 23,
-      "stem": "在资本总公式“G一W一G’”中，W代表商品，G代表的不是一般意义上的货币，而是作为资本的货币，G’代表的是价值增殖后的货币。从形式上看，资本总公式与商品交换的原则是矛盾的。价值规律要求商品交换遵循等价交换原则，交换领域不能创造新价值，但资本总公式却表明，资本在流通中创造了新价值。理解这一矛盾的关键在于（ ）",
+      "stem": "在资本总公式“G—W—G′”中，W代表商品，G代表的不是一般意义上的货币，而是作为资本的货币，G′代表的是价值增殖后的货币。从形式上看，资本总公式与商品交换的原则是矛盾的。价值规律要求商品交换遵循等价交换原则，交换领域不能创造新价值，但资本总公式却表明，资本在流通中创造了新价值。理解这一矛盾的关键在于（ ）",
       "options": [
         {
           "label": "A",
@@ -3443,7 +3443,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "资本家按价值购买劳动力，使用劳动力却能创造超过其自身价值的新价值。这说明增殖发生在生产过程中。",
       "order": 114
     },
     {
@@ -3473,7 +3473,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "过剩是相对于有支付能力的需求而言，即使有人缺少生活资料，也可能出现商品积压。",
       "order": 115
     },
     {
@@ -3497,13 +3497,13 @@ window.QUESTION_BANK = {
         },
         {
           "label": "D",
-          "text": "掩盖了剩余价值与可变资本的关系 第 5 章"
+          "text": "掩盖了剩余价值与可变资本的关系"
         }
       ],
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "利润表现为全部预付资本带来的收益，因而掩盖了剩余价值源于可变资本所购买的劳动力的剩余劳动。",
       "order": 116
     },
     {
@@ -3533,7 +3533,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "生产和资本集中到一定程度，少数大企业具备联合控制市场的条件。垄断利润是追求的目标。",
       "order": 117
     },
     {
@@ -3563,7 +3563,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "按唯物史观，社会化生产与资本主义私人占有之间的矛盾发展，推动生产关系发生变革。",
       "order": 118
     },
     {
@@ -3593,7 +3593,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "竞争格局发生阶段性变化，但资本主义基本制度仍存在，因此是总体发展中的部分质变。",
       "order": 119
     },
     {
@@ -3623,7 +3623,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "战后分工深入同一产业内部，不同国家分担产品、零部件或工艺环节，超出工业国与农业国之间的传统分工。",
       "order": 120
     },
     {
@@ -3653,7 +3653,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "资本集中通过合并等方式重新组合已有资本，个别资本迅速变大，社会总资本却未必增加。",
       "order": 121
     },
     {
@@ -3683,7 +3683,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "生产日益社会化，私人资本难以独立协调大规模生产，国家干预由此增强。竞争加剧只是具体诱因。",
       "order": 122
     },
     {
@@ -3713,7 +3713,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "稳定经济、改善福利可以是具体措施，题目问其阶级实质，即维护垄断资产阶级的整体和长远利益。",
       "order": 123
     },
     {
@@ -3743,7 +3743,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "科技革命改变生产力和生产组织，对生产关系调整提出要求。社会斗争和制度改革也起作用，但层次不同。",
       "order": 124
     },
     {
@@ -3773,7 +3773,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "机器替代部分人工意味着每个劳动者使用的生产资料增加，反映物量上的技术构成提高。机器本身只转移已有价值。",
       "order": 125
     },
     {
@@ -3803,7 +3803,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "放宽金融活动限制扩大资本流动空间，新型金融工具拓宽交易渠道，两者共同推动金融资本扩张。",
       "order": 126
     },
     {
@@ -3833,7 +3833,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "题目考查具体组织形式。机构法人通过持股控制企业，体现法人资本所有制，资本主义私有制的性质仍然保留。",
       "order": 127
     },
     {
@@ -3863,7 +3863,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "在发展生产力的同时创造更高生产形式的条件，说明这种生产方式有其历史界限和过渡性质。",
       "order": 128
     },
     {
@@ -3871,7 +3871,7 @@ window.QUESTION_BANK = {
       "type": "single",
       "chapter": "第五章",
       "originalNumber": 13,
-      "stem": "与第二次与界大战前的资本主义相比，当代资本主义在许多方面已经并正在发生着深刻的变化。当代资本主义社会，大公司经营活动的实际控制者是（ ）",
+      "stem": "与第二次世界大战前的资本主义相比，当代资本主义在许多方面已经并正在发生着深刻的变化。当代资本主义社会，大公司经营活动的实际控制者是（ ）",
       "options": [
         {
           "label": "A",
@@ -3893,7 +3893,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "所有权与经营权分离后，股东持有产权，高级职业经理实际组织和控制日常经营。",
       "order": 129
     },
     {
@@ -3923,7 +3923,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "联合控制价格以获取垄断利润是共同目的。兼并和协议是可能的手段，垄断也没有消除竞争。",
       "order": 130
     },
     {
@@ -3953,7 +3953,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "信贷往来、相互持股和人员兼任分别建立金融、资本与人事联系，推动银行资本和工业资本融合。",
       "order": 131
     },
     {
@@ -3983,7 +3983,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "国家调节和合营企业是具体形式，题目问共同实质，即国家力量与私人垄断资本结合，为后者发展服务。",
       "order": 132
     },
     {
@@ -4013,7 +4013,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "生产力提高和交通通信技术进步使跨境协作成为可能。跨国公司是重要载体，体制变化提供条件。",
       "order": 133
     },
     {
@@ -4037,13 +4037,13 @@ window.QUESTION_BANK = {
         },
         {
           "label": "D",
-          "text": "贸易和金融的全球化 第 6章"
+          "text": "贸易和金融的全球化"
         }
       ],
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "同一产业的不同环节要在多国协作，需要资本、技术和管理经验能跨境配置。",
       "order": 134
     },
     {
@@ -4059,21 +4059,21 @@ window.QUESTION_BANK = {
         },
         {
           "label": "B",
-          "text": "《 乌托邦》"
+          "text": "《乌托邦》"
         },
         {
           "label": "C",
-          "text": "《 自然法典》"
+          "text": "《自然法典》"
         },
         {
           "label": "D",
-          "text": "《 论法制或法律的原则》"
+          "text": "《论法制或法律的原则》"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "托马斯·莫尔于1516年发表《乌托邦》，借理想社会批判现实，通常被视为空想社会主义的开篇。",
       "order": 135
     },
     {
@@ -4103,7 +4103,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "引文强调变革须具备物质条件，不能从中推出只有经济最发达的国家才能先取得革命胜利。",
       "order": 136
     },
     {
@@ -4133,7 +4133,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "新经济政策针对当时俄国的经济状况调整建设手段，体现了从本国实际出发进行探索。",
       "order": 137
     },
     {
@@ -4163,7 +4163,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "先锋队来自工人阶级的先进分子，以工人阶级为阶级基础，但不能与整个阶级画等号。",
       "order": 138
     },
     {
@@ -4193,7 +4193,7 @@ window.QUESTION_BANK = {
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "可以从社会发展规律预见生产力将进一步发展，却不能据此预设具体速度、形式和步骤。",
       "order": 139
     },
     {
@@ -4223,7 +4223,7 @@ window.QUESTION_BANK = {
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "注意限定词“现实原因”。时代变化和实践发展不断提出新问题，历史文化传统的差异则属于历史原因。",
       "order": 140
     },
     {
@@ -4247,13 +4247,13 @@ window.QUESTION_BANK = {
         },
         {
           "label": "D",
-          "text": "20世纪的空想社会主义 第 7章"
+          "text": "20世纪的空想社会主义"
         }
       ],
       "answer": [
         "C"
       ],
-      "explanation": "",
+      "explanation": "圣西门、傅立叶和欧文的批判空想社会主义直接提供思想材料。早期《乌托邦》对应的是开端。",
       "order": 141
     },
     {
@@ -4283,7 +4283,7 @@ window.QUESTION_BANK = {
       "answer": [
         "A"
       ],
-      "explanation": "",
+      "explanation": "每个人的发展与一切人的发展相互促进，点明根本价值目标是人的自由而全面的发展。",
       "order": 142
     },
     {
@@ -4313,7 +4313,7 @@ window.QUESTION_BANK = {
       "answer": [
         "D"
       ],
-      "explanation": "",
+      "explanation": "物质丰富、社会和谐与精神境界提高都是重要特征，题干从人类解放追问根本特征，落脚于人自身的发展。",
       "order": 143
     },
     {
@@ -4345,7 +4345,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "垒土成台、差一筐未成山和小蚁穴导致决堤，都涉及数量积累能否达到临界点。B 说的是对立双方相互依存。",
       "order": 144
     },
     {
@@ -4365,7 +4365,7 @@ window.QUESTION_BANK = {
         },
         {
           "label": "C",
-          "text": "在科学研究中，经验是不可靠"
+          "text": "在科学研究中，经验是不可靠的"
         },
         {
           "label": "D",
@@ -4377,7 +4377,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "新几何学揭示了原有理论的适用范围。一定条件下成立的内容仍然有效，认识和检验也会继续发展，不能因此否定全部经验。 题干所说的内角和大于180°应限定在球面等正曲率情形。",
       "order": 145
     },
     {
@@ -4408,7 +4408,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "虚拟环境依靠设备和程序实现，体现物质世界的多样性及实践的创造性。信息离不开物质载体，虚拟体验没有取消客观实在性。",
       "order": 146
     },
     {
@@ -4439,7 +4439,7 @@ window.QUESTION_BANK = {
         "A",
         "B"
       ],
-      "explanation": "",
+      "explanation": "热词反映当下社会生活，又随生活变化而更新。社会意识还包括系统理论，不能一概说成自发反映，更不能倒置决定关系。",
       "order": 147
     },
     {
@@ -4471,7 +4471,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "解放涉及人与自然、社会关系及思想观念三个层面。克服自然压迫要靠认识和利用规律，无法摆脱客观规律本身。",
       "order": 148
     },
     {
@@ -4507,7 +4507,7 @@ window.QUESTION_BANK = {
         "D",
         "E"
       ],
-      "explanation": "",
+      "explanation": "矛盾构成联系的内在内容和发展的动力，并贯穿其他规律与范畴。方向道路归否定之否定，状态形式归量变质变。",
       "order": 149
     },
     {
@@ -4542,7 +4542,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "绝对观念和上帝被设定为独立于个人的精神本原。B、E 从个人观念或感觉出发，A 只说存在，未说明本原性质。",
       "order": 150
     },
     {
@@ -4579,7 +4579,7 @@ window.QUESTION_BANK = {
         "D",
         "E"
       ],
-      "explanation": "",
+      "explanation": "按原题分类，A、B、D、E 都突出主体的思维、感知或理性，C 则以独立的绝对观念为本原。严格说，“我思故我在”直接论证自我存在的确定性，单凭这句话不能断定笛卡尔的全部哲学立场。",
       "order": 151
     },
     {
@@ -4615,7 +4615,7 @@ window.QUESTION_BANK = {
         "D",
         "E"
       ],
-      "explanation": "",
+      "explanation": "垒土、蚁穴与最后一筐土都指向积累和临界点。B 表现相互依存，C 说明现象之间存在联系。注意本题“功亏一篑”在 E。",
       "order": 152
     },
     {
@@ -4652,7 +4652,7 @@ window.QUESTION_BANK = {
         "D",
         "E"
       ],
-      "explanation": "",
+      "explanation": "A、E 强调变化和更新，B、D 强调矛盾双方在条件变化时相互转化。C 把天和道都看作不变。",
       "order": 153
     },
     {
@@ -4683,7 +4683,7 @@ window.QUESTION_BANK = {
         "A",
         "C"
       ],
-      "explanation": "",
+      "explanation": "评价人物要看其行为是否顺应规律和人民意愿。时代需要与具体人物的出现体现必然和偶然的统一。B 否定个人作用，D 抹平不同人的历史作用。",
       "order": 154
     },
     {
@@ -4715,7 +4715,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "躬行、不能盲信书本、阅历影响理解，都强调实践经验对掌握书本知识的意义。C 侧重理性认识反过来指导感觉。",
       "order": 155
     },
     {
@@ -4752,7 +4752,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "人既能改造和认识对象，又能判断对象是否满足需要、感受其美，分别形成实践、认识、价值和审美关系。主从关系不是这里的基本分类。",
       "order": 156
     },
     {
@@ -4788,7 +4788,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "专业知识引导三个人注意不同属性，说明感知受已有认识影响且具有选择性。感性认识是理性认识的基础，意识也不能凭空造出大树。",
       "order": 157
     },
     {
@@ -4819,7 +4819,7 @@ window.QUESTION_BANK = {
         "A",
         "B"
       ],
-      "explanation": "",
+      "explanation": "先观察游客实际行走路线，再据此铺路，把实践经验与使用者需求结合。铺路本身就是有目的的改造。",
       "order": 158
     },
     {
@@ -4851,7 +4851,7 @@ window.QUESTION_BANK = {
         "B",
         "C"
       ],
-      "explanation": "",
+      "explanation": "把经济归根到底的决定作用说成唯一作用，就抹去了多因素影响及上层建筑的反作用。D 的“始终积极”忽略了落后意识也会阻碍发展。",
       "order": 159
     },
     {
@@ -4883,7 +4883,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "人民群众在数量上占绝大多数，在性质上推动历史前进，劳动群众及其知识分子是稳定主体。具体范围随历史条件改变，C 过于绝对。",
       "order": 160
     },
     {
@@ -4916,7 +4916,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "技术可行还须考察社会后果。伦理风险和技术可能反过来危害人，解释了为何实践要同时符合规律和人的合理目的。",
       "order": 161
     },
     {
@@ -4948,7 +4948,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "生产生活方式影响文化形态，地域环境塑造文化特色，条件变化后地域文化仍延续，体现相对独立性。文化有反作用，但不能据此说它决定社会发展。",
       "order": 162
     },
     {
@@ -4979,7 +4979,7 @@ window.QUESTION_BANK = {
         "A",
         "C"
       ],
-      "explanation": "",
+      "explanation": "历史需要为人物活动提供条件，具体谁登场有偶然性。个人能影响历史进程，作用方向要看其是否顺应规律和人民意愿，不能把每个人等同于历史创造主体。",
       "order": 163
     },
     {
@@ -5015,7 +5015,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "技术进步使生产资料相对劳动投入增加，可解释劳动力相对过剩和生产资料生产优先增长。在其他条件不变时，利润率也有下降趋势。平均利润率的形成还需要部门间竞争和资本流动。",
       "order": 164
     },
     {
@@ -5052,7 +5052,7 @@ window.QUESTION_BANK = {
         "D",
         "E"
       ],
-      "explanation": "",
+      "explanation": "区分 c 与 v，才能揭示剩余价值来自活劳动并计算 m/v，也为研究资本有机构成、平均利润和生产价格奠定基础。周转速度要看固定资本与流动资本的划分。",
       "order": 165
     },
     {
@@ -5084,7 +5084,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "同样的餐具对狐狸和仙鹤的实际效果不同，比喻形式平等与实际不平等并存。财产差异使劳资双方实际地位不同，不能把形式平等说成制度本质。",
       "order": 166
     },
     {
@@ -5115,7 +5115,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "抽象劳动构成价值实体，交换体现生产者之间的社会关系。具体劳动创造使用价值，自然界也是物质财富的源泉。",
       "order": 167
     },
     {
@@ -5147,7 +5147,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "参与决策、终身雇佣和职工持股分别从参与感、就业保障和利益联系方面激励职工。参与决策不等于由职工选举管理层。",
       "order": 168
     },
     {
@@ -5178,7 +5178,7 @@ window.QUESTION_BANK = {
         "A",
         "B"
       ],
-      "explanation": "",
+      "explanation": "追求剩余价值提供内在动力，同业竞争形成外部压力，二者促使企业持续改进技术。D 所说的全面控制不成立。",
       "order": 169
     },
     {
@@ -5209,7 +5209,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "空想社会主义也批判资本主义、描绘理想社会。科学社会主义进一步说明制度变迁的经济根源，并指出依靠什么力量和道路实现变革。",
       "order": 170
     },
     {
@@ -5240,7 +5240,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "从引力效应等间接证据研究暗物质，说明物质独立存在又能被认识。不能把直接感知视为唯一认识途径，也不能把世界理解为静止机械的对象。",
       "order": 171
     },
     {
@@ -5271,7 +5271,7 @@ window.QUESTION_BANK = {
         "B",
         "C"
       ],
-      "explanation": "",
+      "explanation": "河流提供文明生长的具体自然条件，能加速或延缓发展。材料没有证明交流主要靠河流，更不能推出地理环境决定文明。",
       "order": 172
     },
     {
@@ -5303,7 +5303,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "自动化改变劳动分工和阶层结构，推动生产关系调整，体现竞争中持续变革生产工具的要求。岗位变化并不意味着所有制性质根本改变。",
       "order": 173
     },
     {
@@ -5335,7 +5335,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "智慧使用技术要求既尊重客观规律，又让技术服务于人民需要，体现真理与价值的统一。主观意愿不能决定科技发展的客观条件。",
       "order": 174
     },
     {
@@ -5367,7 +5367,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "茶叶的属性为利用提供基础，人的需要和制茶、品茶实践使潜在价值成为现实，并形成文化观念。B 把意义完全归于主观经验。",
       "order": 175
     },
     {
@@ -5398,7 +5398,7 @@ window.QUESTION_BANK = {
         "A",
         "C"
       ],
-      "explanation": "",
+      "explanation": "不同生产和生活方式塑造各具特色的文明，各自构成人类文明的一部分。独特性不等于优越性，文明也会相互交流。",
       "order": 176
     },
     {
@@ -5430,7 +5430,7 @@ window.QUESTION_BANK = {
         "B",
         "C"
       ],
-      "explanation": "",
+      "explanation": "建筑师先在头脑中设计，再通过劳动实现目的。C 按教材用来对比人的自觉实践与动物本能。构想先于某个成品，不等于意识先于物质。 “只能以本能”是简化说法，不宜理解为动物没有学习能力。",
       "order": 177
     },
     {
@@ -5461,7 +5461,7 @@ window.QUESTION_BANK = {
         "A",
         "B"
       ],
-      "explanation": "",
+      "explanation": "跬步、细流和善恶小事都强调积少成多。C 强调把握适度，D 讲对待善恶的态度，均不直接对应从细微处积累。",
       "order": 178
     },
     {
@@ -5493,7 +5493,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "虚拟空间依赖现实的技术、设备和人的实践，是现实活动的延伸。它可以包含想象内容，却没有脱离现实成为独立世界。",
       "order": 179
     },
     {
@@ -5526,7 +5526,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "交往使技术与经验得以共享，促进分工协作、社会关系调整和文化传播，也使个人获得发展多方面能力的机会。",
       "order": 180
     },
     {
@@ -5558,7 +5558,7 @@ window.QUESTION_BANK = {
         "B",
         "D"
       ],
-      "explanation": "",
+      "explanation": "商品要有用才能成为交换对象，价值决定交换的基础并通过交换价值表现。价值的实体是抽象劳动，不能与使用价值混同。",
       "order": 181
     },
     {
@@ -5590,7 +5590,7 @@ window.QUESTION_BANK = {
         "B",
         "C"
       ],
-      "explanation": "",
+      "explanation": "率先提高效率使个别劳动时间短于社会必要劳动时间，个别价值低于社会价值。按社会价值出售可获超额剩余价值，这恰是价值规律的作用。",
       "order": 182
     },
     {
@@ -5623,7 +5623,7 @@ window.QUESTION_BANK = {
         "C",
         "D"
       ],
-      "explanation": "",
+      "explanation": "题干限定金融化的历史背景。资金向金融部门集中，实体企业也配置金融资产，就业结构随之变化，虚拟经济与实体经济脱节的风险上升。",
       "order": 183
     },
     {
